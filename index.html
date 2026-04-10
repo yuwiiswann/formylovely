@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>For My Favorite Person ♡</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <audio id="song-intro" loop>
+      <source src="lagu-awal.mp3" type="audio/mpeg" />
+    </audio>
+    <audio id="song-final" loop>
+      <source src="lagu-inti.mp3" type="audio/mpeg" />
+    </audio>
+
+    <button
+      id="music-toggle"
+      onclick="toggleAudio()"
+      class="hidden fixed top-5 right-5 z-[3000] bg-white/20 backdrop-blur-md border border-white/30 text-pink-900 p-3 rounded-full shadow-lg"
+    >
+      <span id="music-icon">🎵</span>
+    </button>
+
+    <div
+      id="love-question-container"
+      class="fixed inset-0 flex flex-col items-center justify-center bg-[#090a0f] z-[1000] px-4 text-center text-white"
+    >
+      <div class="text-6xl mb-6">‧₊˚ ☁️⋅♡🪐༘⋆</div>
+      <h1 class="text-3xl md:text-4xl font-bold text-pink-400 mb-8 font-lucu">
+        Welcomee pacarrkuu tercintaaa <br />Kamu sayang aku ngga beb??
+      </h1>
+      <div
+        class="flex flex-col sm:flex-row gap-6 items-center justify-center w-full relative"
+      >
+        <button
+          id="btn-yes"
+          onclick="sayangBanget()"
+          class="bg-pink-500 text-white w-48 py-4 rounded-full font-extrabold shadow-lg z-[1001] text-xl transition-transform"
+        >
+          Sayang dong
+        </button>
+        <button
+          id="btn-no"
+          onclick="gamauTau()"
+          class="bg-gray-600 text-white w-48 py-4 rounded-full font-bold shadow-lg text-xl"
+        >
+          Engga
+        </button>
+      </div>
+    </div>
+
+    <div
+      id="welcome-container"
+      class="hidden glass p-10 rounded-[2.5rem] shadow-2xl text-center max-w-md w-full mx-4 text-white border border-pink-200"
+    >
+      <div class="text-6xl mb-6 animate-bounce">🫀</div>
+      <h1 class="text-3xl font-extrabold text-pink-300 mb-4 font-lucu">
+        Hehee hewloo my pwettyyy boyyy (๑ᵔ⤙ᵔ๑)
+      </h1>
+      <p class="text-pink-100 mb-8 leading-relaxed font-semibold">
+        You know whatt bb?? i've made something special for youu, tapii sebelum
+        ituu... kamu harus jawab beberapa pertanyaan dari aku. JAWAB YANG BENERR
+        ( •̀⤙•́ )
+      </p>
+      <button
+        onclick="startMission()"
+        class="bg-pink-500 text-white px-10 py-4 rounded-full font-black shadow-lg border-2 border-white"
+      >
+        Click here .☘︎ ݁˖
+      </button>
+    </div>
+
+    <div
+      id="game-container"
+      class="hidden glass p-8 rounded-[2.5rem] shadow-2xl text-center max-w-md w-full mx-4 text-white border border-pink-200"
+    >
+      <div class="text-4xl mb-4">≽ܫ≼</div>
+      <p id="question" class="text-pink-100 font-bold mb-6 text-xl"></p>
+      <div class="grid grid-cols-2 gap-4 mb-6">
+        <div onclick="checkChoice('a')" class="cursor-pointer group">
+          <div
+            class="overflow-hidden rounded-2xl border-4 border-transparent group-hover:border-pink-500 transition-all bg-white/10"
+          >
+            <img
+              id="img-a"
+              src=""
+              class="w-full h-40 object-cover"
+              alt="Opsi A"
+            />
+          </div>
+          <p class="mt-2 text-sm font-bold bg-pink-500/20 rounded-lg py-1">A</p>
+        </div>
+        <div onclick="checkChoice('b')" class="cursor-pointer group">
+          <div
+            class="overflow-hidden rounded-2xl border-4 border-transparent group-hover:border-pink-500 transition-all bg-white/10"
+          >
+            <img
+              id="img-b"
+              src=""
+              class="w-full h-40 object-cover"
+              alt="Opsi B"
+            />
+          </div>
+          <p class="mt-2 text-sm font-bold bg-pink-500/20 rounded-lg py-1">B</p>
+        </div>
+      </div>
+    </div>
+
+    <div
+      id="scan-container"
+      class="hidden glass p-10 rounded-[2.5rem] shadow-2xl text-center max-w-md w-full mx-4 text-white border border-pink-200"
+    >
+      <h2 class="text-2xl font-black text-pink-300 mb-6 font-lucu">
+        Hii gantenggg!! <br />Tes sidik jari dulu nih, biar tau ini kamu atau
+        bukan
+      </h2>
+      <div
+        id="scan-area"
+        onmousedown="startScan()"
+        onmouseup="stopScan()"
+        ontouchstart="startScan()"
+        ontouchend="stopScan()"
+        class="mx-auto border-2 border-pink-300"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="w-16 h-16 text-pink-400"
+        >
+          <path
+            d="M2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12"
+          ></path>
+          <path
+            d="M5 15C5 11.134 8.13401 8 12 8C15.866 8 19 11.134 19 15"
+          ></path>
+          <path
+            d="M8 18C8 15.7909 9.79086 14 12 14C14.2091 14 16 15.7909 16 18"
+          ></path>
+          <path d="M12 22V22C10.8954 22 10 21.1046 10 20V20"></path>
+          <path
+            d="M11 12C11 11.4477 11.4477 11 12 11C12.5523 11 13 11.4477 13 12"
+          ></path>
+          <path d="M12 22C13.1046 22 14 21.1046 14 20"></path>
+        </svg>
+        <div id="scan-line" class="hidden bg-pink-500"></div>
+      </div>
+      <div
+        id="scan-result"
+        class="hidden text-xl font-black text-pink-400 mt-4 h-8"
+      ></div>
+      <p class="text-xs opacity-50 mt-4 italic">harus sampe 100% ya....</p>
+    </div>
+
+    <div
+      id="kado-section"
+      class="hidden text-center max-w-4xl w-full mx-4 px-4 py-10 text-white"
+    >
+      <h2 class="text-2xl font-bold text-pink-300 mb-8">
+        Haiii haiiii!!<br />wahhh sudah disinii, kamu penasaran ga ini kira-kira
+        apa yaa isinyaa???<br /><span class="font-lucu text-3xl text-white"
+          >Cobaa kamu bukaa satu-satu dehh</span
+        >
+      </h2>
+      <div id="grid-kado" class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8">
+        <div
+          id="gift-0"
+          onclick="openReason(0)"
+          class="box-gift glass p-6 rounded-[2rem] min-h-[140px] flex items-center justify-center text-5xl shadow-xl transition-transform border border-pink-200"
+        >
+          ?
+        </div>
+        <div
+          id="gift-1"
+          onclick="openReason(1)"
+          class="box-gift glass p-6 rounded-[2rem] min-h-[140px] flex items-center justify-center text-5xl shadow-xl opacity-50 pointer-events-none transition-transform border border-pink-200"
+        >
+          ?
+        </div>
+        <div
+          id="gift-2"
+          onclick="openReason(2)"
+          class="box-gift glass p-6 rounded-[2rem] min-h-[140px] flex items-center justify-center text-5xl shadow-xl opacity-50 pointer-events-none transition-transform border border-pink-200"
+        >
+          ?
+        </div>
+        <div
+          id="gift-3"
+          onclick="openReason(3)"
+          class="box-gift glass p-6 rounded-[2rem] min-h-[140px] flex items-center justify-center text-5xl shadow-xl opacity-50 pointer-events-none transition-transform border border-pink-200"
+        >
+          ?
+        </div>
+      </div>
+      <button
+        id="next-to-final"
+        onclick="showFinalSurprise()"
+        class="hidden bg-pink-500 text-white px-12 py-5 rounded-full font-black text-xl animate-bounce border-2 border-white"
+      >
+        Next
+      </button>
+    </div>
+
+    <div
+      id="surprise-container"
+      class="hidden text-center max-w-[950px] w-[95%] mx-auto px-4 py-10 text-white"
+    >
+      <h1 class="text-4xl md:text-6xl font-bold text-pink-300 mb-8 font-lucu">
+        Happy birthdayyy <br />my sweetie soulmatee<br />𐔌՞ ܸ.ˬ.ܸ՞𐦯
+      </h1>
+      <div
+        class="glass p-6 md:p-12 rounded-[3rem] shadow-2xl border-t-[12px] border-pink-400 mb-8"
+      >
+        <p
+          id="typing-text"
+          class="text-white font-bold leading-relaxed text-center font-pesan whitespace-pre-line"
+        ></p>
+        <p class="text-pink-300 font-bold mt-10 animate-pulse">i lovee youuu</p>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+        <button
+          onclick="backToReasons()"
+          class="bg-white/10 text-white px-8 py-3 rounded-full font-bold text-sm border border-white/30 w-full sm:w-auto"
+        >
+          ⬅ Back
+        </button>
+        <button
+          onclick="openAlbum()"
+          class="bg-pink-500 text-white px-8 py-3 rounded-full font-bold text-sm shadow-lg w-full sm:w-auto border-2 border-white"
+        >
+          Album kita
+        </button>
+      </div>
+    </div>
+
+    <div
+      id="album-section"
+      class="hidden flex flex-col items-center py-10 px-4 w-full text-pink-950"
+    >
+      <h2 class="text-3xl font-lucu text-pink-300 mb-6 text-center">
+        Our cute moment ♡🕊️
+      </h2>
+      <div class="book-container">
+        <div class="book" id="photo-book">
+          <div class="page cover-front">
+            <div class="page-content flex flex-col justify-center items-center">
+              <div class="sticker-ribbon text-5xl">🎀</div>
+              <div
+                class="w-40 h-40 mb-4 border-4 border-white shadow-lg rotate-[-3deg] overflow-hidden"
+              >
+                <img
+                  src="foto-cover.jpeg"
+                  class="w-full h-full object-cover"
+                  alt="Cover Photo"
+                />
+              </div>
+              <h3
+                class="text-3xl font-bold text-center drop-shadow-lg font-lucu text-pink-900"
+              >
+                Miss u bb:"
+              </h3>
+              <p
+                class="mt-4 text-[11px] italic opacity-90 animate-pulse text-pink-950"
+              >
+                Swipe left to open this book
+              </p>
+              <div class="sticker-bear text-6xl">🧸</div>
+            </div>
+          </div>
+
+          <div class="page">
+            <div class="page-content scrap-page">
+              <div class="scrap-polaroid photo-4-3">
+                <img src="foto1.jpeg" alt="Foto 1" />
+                <p class="font-lucu text-black text-l text-center">
+                  Aaaaaaaa ini lucuu bangettt foto bareng pertama kitaaa ˃̵ᴗ˂̵
+                </p>
+              </div>
+              <div class="washi-tape top-left"></div>
+              <div class="absolute top-2 right-2 text-2xl rotate-12">
+                ‧₊˚🖇️✩ ₊˚🎧⊹♡
+              </div>
+            </div>
+            <div
+              class="page-content back scrap-page flex-col justify-start pt-10 px-6"
+            >
+              <h4 class="font-lucu text-2xl text-pink-900 self-start mb-4">
+                When if we never met
+              </h4>
+              <p
+                class="font-pesan text-sm text-left leading-relaxed bg-pink-100 p-4 rounded-xl border-2 border-dashed border-pink-300 text-pink-950"
+              >
+                if i never met u, mungkin aku ga bakal tau...<br />
+                1.mungkin aku gabakal tau, kopi itu enak ternyata wlaupun
+                paitt<br />
+                2.mungkin aku gabakal tau, warna merah sebagus itu ternyata<br />
+                3.mungkin aku gabakal tau, pemandangan dari atas monas sebagus
+                ituu<br />
+                4.ada banyakk lagiiii.....
+              </p>
+              <div class="text-4xl absolute bottom-4 right-4">🧸</div>
+            </div>
+          </div>
+
+          <div class="page">
+            <div class="page-content scrap-page justify-center items-center">
+              <p
+                class="font-lucu text-3xl text-center leading-snug text-pink-900 drop-shadow-sm"
+              >
+                i love you<br />i've always love you,<br />even when you
+                <br />couldn't love ur self<br />
+                𐔌՞ ܸ.ˬ.ܸ՞𐦯
+              </p>
+              <div class="washi-tape bottom-right"></div>
+            </div>
+            <div class="page-content back scrap-page justify-around py-4">
+              <div class="scrap-polaroid photo-16-9-small">
+                <img src="foto2_a.jpeg" alt="Foto 2A" />
+              </div>
+              <div class="scrap-polaroid photo-4-3">
+                <img src="foto2_b.jpeg" alt="Foto 2B" />
+              </div>
+            </div>
+          </div>
+
+          <div class="page">
+            <div class="page-content scrap-page justify-center">
+              <div class="scrap-polaroid photo-1-1">
+                <img src="foto3.jpeg" alt="Foto 3" />
+                <p class="font-lucu text-black text-l text-center">
+                  INII LUCUUU, jadi ikutan ipos pems gweh ૮(⇀‸↼‵‵)ა
+                </p>
+              </div>
+              <div class="washi-tape top-right"></div>
+            </div>
+            <div
+              class="page-content back scrap-page flex-col justify-center items-center"
+            >
+              <div
+                class="bg-pink-100 p-6 rounded-3xl border-2 border-pink-300 rotate-[-5deg] text-pink-950 shadow-inner"
+              >
+                <p
+                  class="font-pesan text-xl font-bold text-center text-pink-900"
+                >
+                  Movie dateee (˶˃ ᵕ ˂˶)
+                </p>
+                <p class="font-lucu text-2xl text-center mt-2">
+                  Note buat kamu<br />pliss dehh gausah malu-malu<br />didepan
+                  kamera<br />
+                  kamu gantengg lohh!!
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="page">
+            <div class="page-content scrap-page justify-around py-4">
+              <div class="scrap-polaroid photo-16-9-small">
+                <img src="foto4_a.jpeg" alt="Foto 4A" />
+              </div>
+              <div class="scrap-polaroid photo-16-9-small">
+                <img src="foto4_b.jpeg" alt="Foto 4B" />
+              </div>
+            </div>
+            <div class="page-content back scrap-page justify-center">
+              <div class="scrap-polaroid photo-9-16">
+                <img src="foto5.jpeg" alt="Foto 5" />
+              </div>
+              <div class="washi-tape bottom-left"></div>
+            </div>
+          </div>
+
+          <div class="page">
+            <div
+              class="page-content scrap-page justify-center items-center px-6"
+            >
+              <p
+                class="font-lucu text-2xl text-center leading-relaxed text-pink-900 bg-pink-100 p-5 rounded-2xl border-2 border-dashed border-pink-300 shadow-inner"
+              >
+                sayangggg<br />ayooo usahain rumahh ituu<br />bareng-bareng
+                <br />semoga Allah ngerestui yaa<br />Amiin ( ˶ˆᗜˆ˵ )
+              </p>
+            </div>
+            <div class="page-content back scrap-page justify-around py-4">
+              <div class="scrap-polaroid photo-16-9-small">
+                <img src="foto6_a.jpeg" alt="Foto 6A" />
+              </div>
+              <div class="scrap-polaroid photo-16-9-small">
+                <img src="foto6_b.jpeg" alt="Foto 6B" />
+              </div>
+            </div>
+          </div>
+
+          <div class="page">
+            <div class="page-content scrap-page justify-center">
+              <div class="scrap-polaroid photo-1-1">
+                <img src="foto7.jpeg" alt="Foto 7" />
+              </div>
+              <div class="washi-tape top-left"></div>
+            </div>
+            <div class="page-content back cover-back">
+              <div class="text-4xl mb-2">🎀</div>
+              <h3 class="font-lucu text-2xl text-pink-900">I LOVE U MORE BB</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button
+        onclick="backToFinalMessage()"
+        class="mt-10 bg-white/10 text-white px-8 py-2 rounded-full border border-white/20"
+      >
+        ⬅ Back to Message
+      </button>
+    </div>
+
+    <div
+      id="reason-modal"
+      class="hidden fixed inset-0 z-[2000] flex items-center justify-center px-4 bg-black/80 backdrop-blur-md"
+    >
+      <div
+        class="glass p-8 md:p-12 rounded-[3rem] max-w-4xl w-full max-h-[85vh] overflow-y-auto border-4 border-pink-400/50 text-white"
+      >
+        <p
+          id="reason-text"
+          class="text-white leading-relaxed text-left text-lg md:text-xl font-medium whitespace-pre-line"
+        ></p>
+        <button
+          onclick="closeReason()"
+          class="mt-8 bg-pink-500 text-white px-12 py-4 rounded-full font-black text-lg block mx-auto border-2 border-white"
+        >
+          Next
+        </button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
